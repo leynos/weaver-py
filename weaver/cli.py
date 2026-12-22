@@ -67,7 +67,7 @@ def list_diagnostics(
         "-s",
         help="Filter diagnostics by severity",
     ),
-    files: list[Path] = typer.Argument(None, metavar="[FILES...]"),  # ruff: ignore[function-call-in-default-argument]
+    files: list[Path] = typer.Argument(None, metavar="[FILES...]"),  # ruff: ignore[function-call-in-parameter-default]
 ) -> None:
     """Stream diagnostics for the workspace."""
     params: JSONObject = {}
@@ -86,7 +86,7 @@ def onboard_project() -> None:
 
 @app.command("get-definition")
 def get_definition(
-    file: Path = typer.Argument(  # ruff: ignore[function-call-in-default-argument]
+    file: Path = typer.Argument(  # ruff: ignore[function-call-in-parameter-default]
         ...,
         exists=True,
         file_okay=True,
@@ -115,7 +115,7 @@ def get_definition(
 
 @app.command("list-references")
 def list_references(
-    file: Path = typer.Argument(  # ruff: ignore[function-call-in-default-argument]
+    file: Path = typer.Argument(  # ruff: ignore[function-call-in-parameter-default]
         ...,
         exists=True,
         file_okay=True,
@@ -125,7 +125,7 @@ def list_references(
     ),
     line: int = typer.Argument(..., min=0),
     char: int = typer.Argument(..., min=0),
-    include_definition: bool = typer.Option(  # ruff: ignore[boolean-type-hint-positional-argument]
+    include_definition: bool = typer.Option(  # ruff: ignore[boolean-annotated-positional-parameter]
         default=False, help="Include symbol definition in results"
     ),
 ) -> None:
