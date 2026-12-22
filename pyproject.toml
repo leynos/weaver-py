@@ -25,7 +25,7 @@ weaverd = "weaverd.server:main"
 [dependency-groups]
 dev = [
     "pytest",
-    "ruff==0.12.7",
+    "ruff>=0.17.7,<0.18",
     "pyright",
     "pytest-timeout",
     "pytest-bdd>=8.1.0",
@@ -39,6 +39,8 @@ reportMissingImports = false
 reportMissingModuleSource = false
 
 [tool.ruff]
+# The rule names below first exist in 0.17.7; earlier releases skip them.
+required-version = ">=0.17.7"
 line-length = 88
 preview = true
 

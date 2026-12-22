@@ -62,7 +62,7 @@ def spawn_daemon(
             loop = asyncio.new_event_loop()
             asyncio.set_event_loop(loop)
             loop.run_until_complete(_serve_daemon(path, handler_func))
-        except Exception:  # ruff: ignore[blind-except, try-except-pass] - best effort for tests
+        except Exception:  # ruff: ignore[catch-exception-or-base-exception, try-except-pass] - best effort for tests
             pass
         finally:
             if loop is not None:
@@ -93,14 +93,14 @@ def _cleanup_process(proc: mp.Process) -> None:
     proc.terminate()
     try:  # ruff: ignore[suppressible-exception]
         proc.join(timeout=5)
-    except Exception:  # ruff: ignore[blind-except, try-except-pass] - cleanup best effort
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception, try-except-pass] - cleanup best effort
         pass
     if not proc.is_alive():
         return
     try:
         proc.kill()
         proc.join(timeout=1)
-    except Exception:  # ruff: ignore[blind-except, try-except-pass] - cleanup best effort
+    except Exception:  # ruff: ignore[catch-exception-or-base-exception, try-except-pass] - cleanup best effort
         pass
 
 
