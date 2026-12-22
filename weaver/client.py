@@ -169,7 +169,7 @@ async def rpc_call(
 ) -> None:
     """Send an RPC request and stream the response to ``stdout``."""
     path = _resolve_socket_path(socket_path)
-    stdout = typ.cast(typ.TextIO, sys.stdout if stdout is None else stdout)  # ruff: ignore[runtime-cast-value]
+    stdout = typ.cast(typ.TextIO, sys.stdout if stdout is None else stdout)  # ruff: ignore[cast-with-unquoted-type]
     try:
         reader, writer = await _establish_rpc_connection(path)
     except DaemonStartError as exc:
