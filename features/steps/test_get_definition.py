@@ -87,10 +87,16 @@ def invoke(context: Context, tmp_path: Path) -> None:
 
 
 @when("I invoke the get-definition command with a missing file")
-def invoke_missing(context: Context, tmp_path: Path) -> None:
-    file = tmp_path / "nope.py"  # intentionally not created
+def invoke_missing(
+    context: Context, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A fixed relative path at 40 columns makes Rich wrap "does not exist".
+    monkeypatch.chdir(tmp_path)
+    file = "missing/very_long_directory_name/missing_module/nope.py"
     runner = CliRunner()
-    result = runner.invoke(app, ["get-definition", str(file), "0", "0"])
+    result = runner.invoke(
+        app, ["get-definition", file, "0", "0"], env={"COLUMNS": "40"}
+    )
     context["result"] = result
 
 
@@ -125,5 +131,7 @@ def check_not_ready(context: Context) -> None:
 def check_missing_file(context: Context) -> None:
     result = context["result"]
     assert result.exit_code != 0
-    out = (result.stdout + result.stderr).lower()
+    # Rich can wrap the message across box borders after a long file path.
+    message = (result.stdout + result.stderr).lower().replace("│", " ")
+    out = " ".join(message.split())
     assert "no such file" in out or "does not exist" in out
