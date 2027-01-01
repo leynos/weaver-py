@@ -24,7 +24,6 @@ prepare: ## Install the locked development environment, offline first
 all: build check-fmt test typecheck
 
 build: uv prepare ## Build virtual-env and install deps
-	uv venv --allow-existing
 
 build-release: ## Build artefacts (sdist & wheel)
 	python -m build --sdist --wheel
