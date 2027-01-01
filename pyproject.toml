@@ -39,6 +39,8 @@ reportMissingImports = false
 reportMissingModuleSource = false
 
 [tool.ruff]
+# Vendored byte for byte; its digest is audited, so Ruff must not touch it.
+extend-exclude = ["scripts/uv_gate.py"]
 # The rule names below first exist in 0.17.7; earlier releases skip them.
 required-version = ">=0.17.7"
 line-length = 88
