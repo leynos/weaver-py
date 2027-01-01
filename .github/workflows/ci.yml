@@ -38,6 +38,8 @@ jobs:
       - name: Check formatting
         run: make check-fmt
 
+      - name: Install the YAML lint tools
+        uses: leynos/shared-actions/.github/actions/install-yaml-lint@56b5ee0bdce16f04c9dab3a401be5a5fdedacd11
       - name: Run ruff
         run: make lint
 
